@@ -1,4 +1,4 @@
-<h1 align="center">What Do Head Pose Estimators Reveal?</h1>
+<h1 align="center">What Do Head Pose Estimators Unintentionally Reveal?</h1>
 <p align="center"><b>An Audit of Identity and Soft-Biometric Leakage in Head Pose Pipelines</b></p>
 <p align="center">
 Tunahan Parlayıcı · Erchan Aptoula · Yücel Saygın<br>
@@ -25,9 +25,10 @@ Head pose estimation (HPE) is often regarded as privacy-friendly because its out
 - Intermediate features of the CNN estimators identify people at **24–29× chance**, the level of an ImageNet ResNet-50; TokenHPE reaches **63×**. Pose training lowers identity relative to the ViT it starts from, but does not remove it.
 - On FairFace, the same features predict perceived race and age group at **2.5–3.8× chance**; angles stay at chance.
 - **TIP-IM and AMT-GAN** keep pose but leave 78–88% of ArcFace accuracy. An alignment-aware ensemble attack that defeats ArcFace still leaves **34–48%** of the identity signal in HPE features. Blurring and pixelation hide identity only when pose is destroyed.
-- A linear projection that removes identity directions either breaks pose or leaves a retrained attacker at 23–68× chance.
+- The risk is **re-identification among people the attacker already knows**. In open-set verification at a strict operating point (false-accept rate 10⁻³), the head inputs of the CNN estimators accept only 1–9% of genuine pairs (ArcFace: 98%).
+- A linear projection that removes identity directions either breaks pose or leaves a retrained attacker at 23–68× chance. Iterative nullspace projection (INLP) does better but still leaves 15–36× chance.
 
-**Recommendation:** process images on the device, release angles only, and treat intermediate features, landmarks and 3DMM shape coefficients as biometric data.
+**Recommendation:** process images on the device, release per-frame angles only, and treat intermediate features, landmarks and 3DMM shape coefficients as biometric data. Whether angle sequences identify people over time is not tested here.
 
 ## Code
 
@@ -41,7 +42,7 @@ Only public datasets are used (LFW, CelebA, CelebA-HQ, FairFace). FairFace race 
 
 ```bibtex
 @article{parlayici2026hpepp,
-  title   = {What Do Head Pose Estimators Reveal? An Audit of Identity
+  title   = {What Do Head Pose Estimators Unintentionally Reveal? An Audit of Identity
              and Soft-Biometric Leakage in Head Pose Pipelines},
   author  = {Parlay{\i}c{\i}, Tunahan and Aptoula, Erchan and Sayg{\i}n, Y{\"u}cel},
   note    = {Under review},
