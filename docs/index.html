@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HPE-PP Project Page</title>
-<meta name="description" content="What do head pose estimators reveal? An audit of identity and soft-biometric leakage in head pose pipelines.">
+<meta name="description" content="What do head pose estimators unintentionally reveal? An audit of identity and soft-biometric leakage in head pose pipelines.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -81,7 +81,7 @@ footer{color:var(--mute);font-size:14px}
 
 <header class="band"><div class="wrap top">
   <div>
-    <h1>What do head pose estimators reveal?</h1>
+    <h1>What do head pose estimators unintentionally reveal?</h1>
     <p class="who"><b>Tunahan Parlayıcı</b>, <b>Erchan Aptoula</b>, <b>Yücel Saygın</b> · Sabancı University</p>
     <p class="lede">Head pose estimation is often called privacy-friendly because it outputs three angles. We audit four estimators and find that everything computed before those angles identifies people and predicts gender, age group and perceived race about as well as a generic image network.</p>
     <div class="btns">
@@ -110,9 +110,10 @@ footer{color:var(--mute);font-size:14px}
 <section class="band"><div class="wrap cols">
   <div class="sc">
     <h2>Two privacy promises, two scenarios</h2>
-    <p><span class="tag">Scenario A: the image never leaves the device.</span> What leaves is an artifact of the pipeline: an intermediate feature vector (split inference, a shared feature store), facial landmarks, 3DMM coefficients or the angles.</p>
+    <p><span class="tag">Scenario A: the image never leaves the device.</span> What leaves is an artifact of the pipeline: an intermediate feature vector (split inference, where smart glasses or an in-car camera send a mid-network activation to a server, or a shared feature store), facial landmarks or 3DMM coefficients (which AR/VR platforms and on-device face SDKs pass to apps that never see camera frames), or the angles.</p>
     <p><span class="tag">Scenario B: the image is shared, protected first.</span> The user applies TIP-IM, AMT-GAN, an ensemble adversarial attack, blurring or pixelation before sending the image to a pose service.</p>
     <p>In both, the adversary holds a few labeled photos of each person in a known group and runs the same open-source model. Gallery and probe are always different photographs. Attackers range from a training-free matcher to a similarity learned on 452 other people and a learner fit on the gallery.</p>
+    <p>The risk is re-identification within such a known group. In one-to-one verification at a strict operating point (false-accept rate 10<sup>−3</sup>), the head inputs of the CNN estimators accept only 1–9% of genuine pairs, against 98% for ArcFace.</p>
   </div>
   <div>
     <h2>In a known group of 10</h2>
@@ -138,20 +139,20 @@ footer{color:var(--mute);font-size:14px}
     <p><b>TIP-IM and AMT-GAN</b> keep pose (PRI about 0.8) but leave 78–88% of ArcFace accuracy. They fool FaceNet on 72–80% of genuine pairs at a false-accept rate of 10<sup>−3</sup>, ArcFace on only 16–25%.</p>
     <p><b>An alignment-aware ensemble attack</b> (ε = 16/255) drives ArcFace R50 to 6% and the unseen R100 to 5%, yet HPE head inputs keep 34–48% of their identity signal, and so does ImageNet ResNet-50 (46%).</p>
     <p><b>Blurring and pixelation</b> remove identity only where PRI falls to 0.05 or below.</p>
-    <p><b>A linear projection</b> that removes 256 identity directions either breaks pose (about 6.5°) or, when constrained to keep the angles, leaves a retrained attacker at 23–68 times chance.</p>
+    <p><b>A linear projection</b> that removes 256 identity directions either breaks pose (about 6.5°) or, when constrained to keep the angles, leaves a retrained attacker at 23–68 times chance. Iterative nullspace projection (INLP) does better but still leaves 15–36 times chance.</p>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap">
   <h2>The four estimators and the layers we read</h2>
   <p>Bold marks the layer that identifies people best in each model. Late is the input of the pose head.</p>
-  <img class="fig1" src="static/fig1.png" alt="Figure 1 of the paper: the HPE pipeline, the layers read in each model, and leakage per artifact" width="1575" height="649">
+  <img class="fig1" src="static/fig1.png" alt="Figure 1 of the paper: the HPE pipeline, the layers read in each model, and leakage per artifact" width="2148" height="855">
 </div></section>
 
 <section class="band"><div class="wrap">
   <h2>Recommendations</h2>
   <div class="rec">
-    <div><h3>Release angles only</h3><p>Process images on the device; transmit and store the three angles and nothing computed before them.</p></div>
+    <div><h3>Release per-frame angles only</h3><p>Process images on the device; transmit and store the three angles and nothing computed before them. Angle sequences over time were not tested.</p></div>
     <div><h3>Treat features as biometric data</h3><p>Intermediate features, landmarks and 3DMM shape coefficients identify people and reveal gender, age group and perceived race.</p></div>
     <div><h3>Test protections on unseen recognizers</h3><p>Report identity retention against modern recognizers the method did not target, together with the pose error.</p></div>
   </div>
@@ -160,7 +161,7 @@ footer{color:var(--mute);font-size:14px}
 <section class="band" id="cite"><div class="wrap">
   <div class="copyrow"><h2 style="margin:0">BibTeX</h2><button class="btn" id="copy" type="button">Copy</button></div>
 <pre id="bib">@article{parlayici2026hpepp,
-  title   = {What Do Head Pose Estimators Reveal? An Audit of Identity
+  title   = {What Do Head Pose Estimators Unintentionally Reveal? An Audit of Identity
              and Soft-Biometric Leakage in Head Pose Pipelines},
   author  = {Parlay{\i}c{\i}, Tunahan and Aptoula, Erchan and Sayg{\i}n, Y{\"u}cel},
   note    = {Under review},
